@@ -1,0 +1,59 @@
+# ============================================================
+# Object Detection Configuration
+# ============================================================
+# Change model, dataset, camera, and display settings here.
+# No code changes needed — just edit this file and re-run.
+# ============================================================
+
+# --- Model Settings ---
+model:
+  # Supported: yolov5s, yolov5m, yolov5l, yolov5x,
+  #            yolov8n, yolov8s, yolov8m, yolov8l, yolov8x,
+  #            fasterrcnn_resnet50, fasterrcnn_mobilenet,
+  #            ssd300_vgg16, ssdlite_mobilenet
+  name: yolov8n
+
+  # Confidence threshold (0.0 – 1.0). Detections below this are ignored.
+  confidence_threshold: 0.5
+
+  # Device: "auto" picks GPU if available, else CPU.
+  # Options: auto, cpu, cuda, cuda:0, cuda:1
+  device: auto
+
+# --- Dataset / Class Labels ---
+dataset:
+  # "coco" uses the built-in 80-class COCO labels.
+  # "custom" lets you point to your own label file.
+  name: coco
+
+  # Only used when dataset.name is "custom".
+  # One class label per line in a plain text file.
+  labels_file: labels.txt
+
+# --- Camera / Video Source ---
+source:
+  # 0 = default webcam, 1 = second camera, etc.
+  # Or provide a path to a video file: "video.mp4"
+  # Or an RTSP stream URL: "rtsp://..."
+  input: 0
+
+  # Resolution requested from the camera (may be adjusted by driver).
+  width: 1280
+  height: 720
+
+# --- Display Settings ---
+display:
+  # Show the live window?
+  show_window: true
+
+  # Bounding-box appearance
+  box_color: [0, 255, 0]     # BGR color for the box
+  box_thickness: 2
+
+  # Label appearance
+  font_scale: 0.6
+  font_color: [0, 255, 0]    # BGR
+  font_thickness: 2
+
+  # Show FPS counter on screen?
+  show_fps: true
